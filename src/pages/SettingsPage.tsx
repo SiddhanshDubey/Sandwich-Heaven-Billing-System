@@ -52,7 +52,7 @@ export function SettingsPage() {
     }
     if (billCount && settings && form.currency !== settings.currency) {
       setSettingsError('Currency cannot be changed after the first completed bill, to protect historical totals.');
-      return;
+      const users = useLiveQuery(() => db.users.toArray().then((accounts) => accounts.sort((a, b) => a.name.localeCompare(b.name))), []);
     }
     const tax = Number(form.defaultTaxRate);
     if (!Number.isFinite(tax) || tax < 0 || tax > 100) {
