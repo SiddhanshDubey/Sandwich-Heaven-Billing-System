@@ -21,7 +21,7 @@ const defaultSettings: Settings = {
 
 export function SettingsPage() {
   const settings = useLiveQuery(() => db.settings.get('primary'), []);
-  const users = useLiveQuery(() => db.users.orderBy('name').toArray(), []);
+  const users = useLiveQuery(() => db.users.toArray().then((accounts) => accounts.sort((a, b) => a.name.localeCompare(b.name))), []);
   const billCount = useLiveQuery(() => db.bills.count(), []);
   const { user: currentUser } = useAuth();
   const { showToast } = useToast();
